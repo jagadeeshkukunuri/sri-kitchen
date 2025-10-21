@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sri Kitchen — Recipes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div class="carousel" id="carousel">
+
+      <!-- Slide 0: Welcome -->
+      <section class="slide slide-welcome">
+        <div class="card">
+          <h1>🍲 Sri Kitchen</h1>
+          <p class="caption">Delicious homemade recipes at your fingertips.</p>
+          <button class="btn primary" data-action="next">Explore More</button>
+        </div>
+      </section>
+
+      <!-- Slide 1: Categories -->
+      <section class="slide slide-categories">
+        <div class="card narrow">
+          <div class="topline">
+            <div class="logo">🍛 <strong>Sri Kitchen</strong></div>
+            <div class="user">Welcome, Jagadeesh <button class="link small" id="signout">Sign Out</button></div>
+          </div>
+
+          <h2>Choose a category to start cooking</h2>
+          <div class="category-list">
+            <button class="btn category-btn" data-category="breakfast">Breakfast</button>
+            <button class="btn category-btn" data-category="lunch">Lunch</button>
+            <button class="btn category-btn" data-category="dinner">Dinner</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: Food Grid -->
+      <section class="slide slide-grid">
+        <div class="card grid-card">
+          <div class="grid-top">
+            <button class="link small" data-action="prev">← Back</button>
+            <h2 id="grid-title">Category</h2>
+          </div>
+
+          <div class="food-grid" id="foodGrid">
+            <!-- populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Food Detail -->
+      <section class="slide slide-detail">
+        <div class="card detail-card">
+          <div class="detail-top">
+            <button class="link small" data-action="prev">← Back</button>
+            <h2 id="detail-title">Food</h2>
+          </div>
+
+          <div class="detail-main">
+            <img id="detail-image" alt="food image">
+            <div class="detail-right">
+              <div class="prompt" id="detail-prompt"></div>
+
+              <div class="members-row">
+                <label>How many members?</label>
+                <input type="number" id="memberCount" min="1" value="2" />
+                <div class="mini-buttons">
+                  <button class="btn small" id="memberApply">Apply</button>
+                  <button class="btn ghost small" id="memberReset">Reset</button>
+                </div>
+              </div>
+
+              <div class="ingredients" id="ingredientsList">
+                <!-- populated by JS -->
+              </div>
+
+              <div class="detail-actions">
+                <button class="btn primary" id="submitBtn">Submit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Success -->
+      <section class="slide slide-success">
+        <div class="card">
+          <h2>✅ Submitted Successfully!</h2>
+          <p>Thanks — your quantities were calculated and saved locally.</p>
+          <button class="btn" data-action="home">Go Home</button>
+        </div>
+      </section>
+
+    </div> <!-- carousel -->
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

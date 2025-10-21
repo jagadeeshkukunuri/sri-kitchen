@@ -1,0 +1,86 @@
+:root{
+  --bg: #fff8f1;
+  --card: #fff;
+  --accent: #ff7043;
+  --muted: #7b7b7b;
+  --radius: 12px;
+  --shadow: 0 8px 20px rgba(23,17,12,0.06);
+  --gap: 16px;
+  --maxwidth: 1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+body{background:var(--bg); color:#222; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; overflow:hidden}
+
+#app{height:100vh; width:100%; display:flex; align-items:center; justify-content:center}
+.carousel{display:flex; width:500%; height:100vh; transition:transform .55s cubic-bezier(.2,.9,.2,1);}
+
+/* each slide takes full viewport */
+.slide{flex:0 0 100%; padding:30px 20px; display:flex; align-items:center; justify-content:center;}
+
+/* Card look */
+.card{background:var(--card); width:100%; max-width:var(--maxwidth); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);}
+
+/* welcome */
+.slide-welcome .card{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:48px}
+.slide-welcome h1{margin:0;font-size:28px}
+.caption{color:var(--muted); margin:0 0 6px 0}
+
+/* Buttons */
+.btn{background:#fff;border:1px solid #eee;padding:10px 14px;border-radius:10px;cursor:pointer}
+.btn.primary{background:var(--accent); color:#fff; border:none}
+.btn.small{padding:6px 10px; font-size:13px}
+.btn.ghost{background:transparent;border:1px solid #ddd}
+
+/* categories */
+.narrow{max-width:540px}
+.topline{display:flex; align-items:center; justify-content:space-between}
+.logo{font-weight:600}
+.user{font-size:14px; color:var(--muted)}
+.category-list{display:flex; gap:12px; flex-direction:column; margin-top:18px}
+.category-btn{padding:12px 18px; border-radius:12px; border:1px solid rgba(255,112,67,0.14); background:#fff; color:var(--accent); font-weight:600}
+
+/* grid */
+.grid-card{padding:18px}
+.grid-top{display:flex; align-items:center; gap:12px; justify-content:flex-start}
+.food-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; margin-top:16px}
+.food-card{background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.06); cursor:pointer; transition:transform .18s}
+.food-card:hover{transform:translateY(-6px)}
+.food-card img{width:100%; height:110px; object-fit:cover}
+.food-card .name{padding:10px; text-align:center; font-weight:600}
+
+/* detail */
+.detail-card{padding:12px}
+.detail-main{display:flex; gap:18px; margin-top:10px; flex-wrap:wrap}
+.detail-main img{width:420px; max-width:100%; height:260px; object-fit:cover; border-radius:10px}
+.detail-right{flex:1 1 320px; display:flex; flex-direction:column; gap:12px}
+.prompt{background:#fff; padding:10px; border-radius:10px; box-shadow:var(--shadow); color:var(--muted)}
+
+.members-row{display:flex; align-items:center; gap:8px}
+.members-row label{min-width:120px}
+.members-row input{width:70px;padding:8px;border-radius:8px;border:1px solid #eee}
+.mini-buttons{display:flex; gap:6px}
+
+/* ingredients */
+.ingredients{background:#fff; padding:12px; border-radius:10px; box-shadow:var(--shadow); max-height:320px; overflow:auto}
+.ingredient-row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px}
+.ing-left{display:flex; gap:12px; align-items:center}
+.ing-name{min-width:140px}
+.ing-controls{display:flex; align-items:center; gap:6px}
+.ing-controls button{padding:6px 8px; border-radius:8px}
+.ing-controls input{width:70px; padding:6px; text-align:center; border-radius:8px; border:1px solid #eee}
+.ing-total{min-width:120px;text-align:right;color:var(--muted)}
+
+/* success */
+.slide-success .card{display:flex; flex-direction:column; align-items:center; gap:12px; padding:40px}
+
+/* links */
+.link{background:transparent; border:none; color:var(--muted); cursor:pointer}
+.link.small{font-size:13px}
+
+/* responsiveness */
+@media (max-width:900px){
+  .detail-main{flex-direction:column; align-items:center}
+  .ing-name{min-width:110px}
+}
